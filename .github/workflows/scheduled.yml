@@ -55,11 +55,12 @@ jobs:
       MAX_VALIDATE_PER_RUN: "4000"
       REVALIDATE_AFTER_DAYS: "7"
       ENRICH_RAW_FILES: "true"
-      ENRICH_MAX_FILES: "4000"
-      MAX_CHUNKS_PER_SOURCE: "120000"
+      ENRICH_MAX_FILES: "20000"
+      ENRICH_CONCURRENCY: "8"
+      MAX_CHUNKS_PER_SOURCE: "160000"
       MAX_PAGES: "10"
-      FRESH_REPOS_MAX: "600"
-      HISTORY_MAX_REPOS: "300"
+      FRESH_REPOS_MAX: "3000"
+      HISTORY_MAX_REPOS: "1200"
       HISTORY_MAX_COMMITS_PER_RUN: "12000"
       HISTORY_LOOKBACK_DAYS: "7"
       ALLOW_COSTLY_VALIDATION: "true"
@@ -160,7 +161,7 @@ jobs:
       - name: Audit query plan
         if: github.event.inputs.mode != 'smoke'
         continue-on-error: true
-        run: python -m app.tools.audit_queries --max 120 --refresh-hours 336 --pace 1 --e1 2
+        run: python -m app.tools.audit_queries --max 300 --refresh-hours 336 --pace 1 --e1 2
 
       - name: Run
         if: github.event.inputs.mode != 'smoke'
